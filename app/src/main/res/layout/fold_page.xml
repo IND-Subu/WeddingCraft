@@ -11,11 +11,7 @@
         android:scaleType="centerCrop"
         android:adjustViewBounds="true" />
 
-    <!-- Overlay for better text readability (optional) -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#10000000" />
+    <!-- Removed the overlay View for better blending -->
 
     <!-- Scrollable Content Container -->
     <ScrollView

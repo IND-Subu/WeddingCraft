@@ -25,7 +25,9 @@ public class ChooseTheme extends AppCompatActivity {
     private int currentImageIndex = 0;
     private final int[] imageResIds = {
             R.drawable.royal_theme_01,
-            R.drawable.elegant_theme_01
+            R.drawable.elegant_theme_01,
+            R.drawable.burgundy_theme_01,
+            R.drawable.floralpeach_theme_01
     };
 
     @SuppressLint("ClickableViewAccessibility")
@@ -50,7 +52,7 @@ public class ChooseTheme extends AppCompatActivity {
         findViewById(R.id.btnSelectTheme).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(ChooseTheme.this, GenerateWedCard.class);
+                Intent intent = new Intent(ChooseTheme.this, WedCardEditorActivity.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 intent.putExtra("type", cardType);
                 switch (currentImageIndex){
@@ -60,13 +62,17 @@ public class ChooseTheme extends AppCompatActivity {
                     case 1:
                         intent.putExtra("theme", "elegant");
                         break;
+                        case 2:
+                        intent.putExtra("theme", "burgundy");
+                        break;
+                        case 3:
+                        intent.putExtra("theme", "floralpeach");
+                        break;
                 }
                 startActivity(intent);
             }
         });
     }
-
-
 
     private class GestureListener extends GestureDetector.SimpleOnGestureListener {
         private static final int SWIPE_THRESHOLD = 100;

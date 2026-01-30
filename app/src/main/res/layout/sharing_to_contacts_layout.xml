@@ -64,9 +64,9 @@
     </LinearLayout>
 
     <!-- Share apps grid in ScrollView -->
-    <ScrollView
+    <HorizontalScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="300dp"
         android:maxHeight="400dp"
         android:paddingStart="8dp"
         android:paddingEnd="8dp"
@@ -75,7 +75,7 @@
         <LinearLayout
             android:id="@+id/shareAppsContainer"
             style="?android:attr/buttonBarStyle"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:animateLayoutChanges="true"
@@ -89,5 +89,5 @@
 
             <!-- App icons will be added programmatically -->
         </LinearLayout>
-    </ScrollView>
+    </HorizontalScrollView>
 </LinearLayout>

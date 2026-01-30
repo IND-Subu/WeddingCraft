@@ -2,7 +2,6 @@ package com.subu.OpenScheme;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -15,27 +14,18 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.open_activity_main);
 
-        Intent intent = new Intent(MainActivity.this, ChooseTheme.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        setupCardClick(R.id.marriageCard, "Marriage");
+        setupCardClick(R.id.anniversaryCard, "Anniversary");
+        setupCardClick(R.id.birthdayCard, "Birthday");
+        setupCardClick(R.id.eventCard, "Event");
+    }
 
-        findViewById(R.id.marriageCard).setOnClickListener(v -> {
-            intent.putExtra("type", "Marriage");
+    private void setupCardClick(int viewId, String type) {
+        findViewById(viewId).setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ChooseTheme.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            intent.putExtra("type", type);
             startActivity(intent);
-        });
-        findViewById(R.id.anniversaryCard).setOnClickListener(v -> {
-            intent.putExtra("type", "Anniversary");
-            //startActivity(intent);
-            Toast.makeText(this, "Card will available soon.", Toast.LENGTH_SHORT).show();
-        });
-        findViewById(R.id.birthdayCard).setOnClickListener(v -> {
-            intent.putExtra("type", "Birthday");
-            //startActivity(intent);
-            Toast.makeText(this, "Card will available soon.", Toast.LENGTH_SHORT).show();
-        });
-        findViewById(R.id.eventCard).setOnClickListener(v -> {
-            intent.putExtra("type", "Event");
-            //startActivity(intent);
-            Toast.makeText(this, "Card will available soon.", Toast.LENGTH_SHORT).show();
         });
     }
 }

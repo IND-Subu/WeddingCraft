@@ -118,16 +118,13 @@ public class Venues extends AppCompatActivity {
             return true;
         });
 
-
         recyclerView = findViewById(R.id.invitation_recyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         recyclerView.setAdapter(adapter);
         wedCardHelper = new WedCardHelper(this, cardList, null);
 
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-
             String treeUriString = getSharedPreferences(com.subu.weddingcraft.MainActivity.PREFS_NAME, MODE_PRIVATE).getString(com.subu.weddingcraft.MainActivity.PARENT_URI_KEY, null);
             if (treeUriString == null) {
                 Log.w(TAG, "No parent folder URI found. User may need to select folder again.");

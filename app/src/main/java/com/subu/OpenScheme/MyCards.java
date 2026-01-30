@@ -63,7 +63,6 @@ public class MyCards extends AppCompatActivity {
         wedCardHelper = new WedCardHelper(this, cardList, null);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-
             String treeUriString = getSharedPreferences(MainActivity.PREFS_NAME, MODE_PRIVATE).getString(MainActivity.PARENT_URI_KEY, null);
             if (treeUriString == null) {
                 Log.w(TAG, "No parent folder URI found. User may need to select folder again.");

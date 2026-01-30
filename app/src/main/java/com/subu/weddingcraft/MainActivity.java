@@ -134,7 +134,7 @@ public class MainActivity extends AppCompatActivity {
     private void startCycleAnimation() {
         ImageView embroideredCircle = findViewById(R.id.embroid_circle);
         ObjectAnimator animator = ObjectAnimator.ofFloat(embroideredCircle, "rotation", 0f, 360f);
-        animator.setDuration(10000);
+        animator.setDuration(20000);
         animator.setRepeatCount(ObjectAnimator.INFINITE);
         animator.setInterpolator(new LinearInterpolator());
         animator.start();
@@ -186,7 +186,7 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
                 finish();
             });
-        }), 1000);
+        }), 3000);
     }
 
     @Override

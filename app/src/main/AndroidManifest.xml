@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="29" />
+        android:maxSdkVersion="32" />
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="29"
@@ -23,8 +23,58 @@
         android:label="@string/app_name"
         android:roundIcon="@drawable/app_icon"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+        android:theme="@style/Theme.WeddingCraft.Gold"
         tools:targetApi="31">
+
+        <!-- MainActivity -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.WeddingCraft.Gold">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- WedCard Viewer Activity -->
+        <activity android:name=".OpenShareableWedCard"
+            android:exported="true"
+            android:theme="@style/Theme.WeddingCraft.Gold">
+
+            <!-- Handle .wedcard files -->
+            <intent-filter android:priority="999">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <!-- File scheme -->
+                <data android:scheme="file" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.wedcard" />
+                <data android:host="*" />
+            </intent-filter>
+
+            <!-- Content scheme (for Android 10+) -->
+            <intent-filter android:priority="999">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:scheme="content" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:pathPattern=".*\\.wedcard" />
+                <data android:host="*" />
+            </intent-filter>
+
+            <!-- Support for shared files -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name="com.subu.OpenScheme.MyCards"
             android:exported="false"
@@ -34,15 +84,15 @@
             android:exported="false"
             android:theme="@style/Theme.Material3.Light.NoActionBar" />
         <activity
-            android:name="com.subu.OpenScheme.GenerateWedCard"
-            android:exported="false" />
-        <activity
             android:name="com.subu.OpenScheme.ChooseTheme"
             android:exported="false" />
         <activity
             android:name="com.subu.OpenScheme.MainActivity"
             android:exported="false"
             android:theme="@style/Theme.WeddingCraft.Lavender" />
+        <activity
+            android:name="com.subu.OpenScheme.WedCardEditorActivity"
+            android:exported="true" /> <!-- Exported set tru only for testing purpose -->
         <activity
             android:name="com.subu.Helper.CardViewerActivity"
             android:exported="false"
@@ -52,51 +102,7 @@
             android:exported="false"
             android:theme="@style/Theme.WeddingCraft.Gold" />
 
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".OpenShareableWedCard" android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:host="*" />
-                <data android:scheme="content" />
-                <data android:mimeType="*/*" />
-                <data android:pathPattern=".*\\.wedcard" />
-            </intent-filter>
-
-            <!-- For WhatsApp content:// URIs (no file name) -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="content" />
-                <data android:host="*" />
-                <data android:mimeType="application/*" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name="com.subu.Notification.NotificationActivity"
-            android:exported="true"
-            android:theme="@style/Theme.WeddingCraft.Gold" />
-
-        <service
-            android:name="com.subu.Helper.FirebaseMsgService"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-            </intent-filter>
-        </service>
-
+        <!-- FileProvider for sharing -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"
@@ -106,6 +112,15 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <!-- Firebase Messaging Service -->
+        <service
+            android:name="com.subu.Helper.FirebaseMsgService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
 
     </application>
 

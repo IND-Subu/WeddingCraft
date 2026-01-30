@@ -27,12 +27,13 @@ public class FoldPagerAdapter extends RecyclerView.Adapter<FoldPagerAdapter.Fold
     private final List<WedCard.Fold> folds;
     private final HashMap<String, Bitmap> imageMap;
 
-    // Enhanced color palette for wedding cards
+    // Enhanced color palette
     private final int GOLD_COLOR = Color.parseColor("#D4AF37");
     private final int DARK_RED = Color.parseColor("#8B0000");
-    private final int CREAM_COLOR = Color.parseColor("#F5F5DC");
+    private final int CREAM_TEXT = Color.parseColor("#FFF8DC");
     private final int BURGUNDY = Color.parseColor("#800020");
     private final int ELEGANT_GOLD = Color.parseColor("#FFD700");
+    private final int SHADOW_COLOR = Color.parseColor("#80000000");
 
     public FoldPagerAdapter(Context context, List<WedCard.Fold> folds, HashMap<String, Bitmap> imageMap) {
         this.context = context;
@@ -58,22 +59,21 @@ public class FoldPagerAdapter extends RecyclerView.Adapter<FoldPagerAdapter.Fold
             holder.imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
         }
 
-        // Clear previous blocks and set proper container styling
         holder.blockContainer.removeAllViews();
         setupBlockContainer(holder.blockContainer);
 
         if (fold.blocks != null) {
-            addSpacerView(holder.blockContainer, 40); // Top spacing
+            addSpacerView(holder.blockContainer, 60);
 
             for (int i = 0; i < fold.blocks.size(); i++) {
                 WedCard.Block block = fold.blocks.get(i);
 
                 switch (block.type.toLowerCase()) {
                     case "heading":
-                        addHeadingBlock(holder.blockContainer, block);
+                        addHeadingBlock(holder.blockContainer, block, position);
                         break;
                     case "text":
-                        addTextBlock(holder.blockContainer, block);
+                        addTextBlock(holder.blockContainer, block, position);
                         break;
                     case "quote":
                         addQuoteBlock(holder.blockContainer, block);
@@ -83,32 +83,41 @@ public class FoldPagerAdapter extends RecyclerView.Adapter<FoldPagerAdapter.Fold
                         break;
                 }
 
-                // Add spacing between blocks
                 if (i < fold.blocks.size() - 1) {
-                    addSpacerView(holder.blockContainer, 16);
+                    addSpacerView(holder.blockContainer, 20);
                 }
             }
 
-            addSpacerView(holder.blockContainer, 40); // Bottom spacing
+            addSpacerView(holder.blockContainer, 60);
         }
     }
 
     private void setupBlockContainer(LinearLayout container) {
         container.setOrientation(LinearLayout.VERTICAL);
         container.setGravity(Gravity.CENTER_HORIZONTAL);
-        container.setPadding(32, 60, 32, 60); // Increased padding for better spacing
+        container.setPadding(40, 80, 40, 80);
+        container.setBackground(null); // Remove any background
     }
 
-    private void addHeadingBlock(LinearLayout container, WedCard.Block block) {
+    private void addHeadingBlock(LinearLayout container, WedCard.Block block, int foldPosition) {
+        // Create decorative frame for heading
+        LinearLayout headingFrame = new LinearLayout(context);
+        headingFrame.setOrientation(LinearLayout.VERTICAL);
+        headingFrame.setGravity(Gravity.CENTER);
+        headingFrame.setPadding(24, 20, 24, 20);
+
+        // Top decorative elements
+        addDecorativeDivider(headingFrame, "✦ ❖ ✦");
+        addSpacerView(headingFrame, 12);
+
         TextView heading = createStyledTextView(
                 block.content,
-                28, // Reduced from 60 for better proportion
+                32,
                 Typeface.BOLD,
                 Gravity.CENTER,
-                ELEGANT_GOLD
+                foldPosition == 0 ? DARK_RED : ELEGANT_GOLD
         );
 
-        // Apply custom styles if available
         if (block.textStyle != null) {
             if (block.textStyle.size > 0) {
                 heading.setTextSize(TypedValue.COMPLEX_UNIT_SP, block.textStyle.size);
@@ -118,112 +127,161 @@ public class FoldPagerAdapter extends RecyclerView.Adapter<FoldPagerAdapter.Fold
             }
         }
 
-        // Add elegant shadow effect
-        heading.setShadowLayer(2, 1, 1, Color.parseColor("#80000000"));
-        heading.setLetterSpacing(0.1f); // Add letter spacing for elegance
+        heading.setShadowLayer(4, 2, 2, SHADOW_COLOR);
+        heading.setLetterSpacing(0.15f);
 
-        container.addView(heading);
+        headingFrame.addView(heading);
+
+        addSpacerView(headingFrame, 12);
+        addDecorativeDivider(headingFrame, "✦ ❖ ✦");
+
+        container.addView(headingFrame);
     }
 
-    private void addTextBlock(LinearLayout container, WedCard.Block block) {
-        TextView textView = createStyledTextView(
-                block.content,
-                16,
-                Typeface.NORMAL,
-                Gravity.CENTER,
-                DARK_RED
-        );
+    private void addTextBlock(LinearLayout container, WedCard.Block block, int foldPosition) {
+        String content = block.content;
 
-        textView.setLineSpacing(4, 1.2f); // Better line spacing
-        container.addView(textView);
+        // Create structured paragraph based on content
+        TextView paragraph = createParagraphTextView(content);
+        paragraph.setShadowLayer(2, 1, 1, Color.parseColor("#60000000"));
+
+        container.addView(paragraph);
+    }
+
+    private TextView createParagraphTextView(String content) {
+        TextView tv = new TextView(context);
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        tv.setTypeface(null, Typeface.NORMAL);
+        tv.setGravity(Gravity.CENTER);
+        tv.setTextColor(CREAM_TEXT);
+        tv.setLineSpacing(8, 1.4f);
+        tv.setPadding(32, 12, 32, 12);
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        params.setMargins(16, 8, 16, 8);
+        tv.setLayoutParams(params);
+
+        tv.setText(content);
+
+        return tv;
     }
 
     private void addQuoteBlock(LinearLayout container, WedCard.Block block) {
-        // Create quote container for better styling
-        LinearLayout quoteContainer = new LinearLayout(context);
-        quoteContainer.setOrientation(LinearLayout.VERTICAL);
-        quoteContainer.setGravity(Gravity.CENTER);
-        quoteContainer.setPadding(24, 16, 24, 16);
+        LinearLayout quoteFrame = new LinearLayout(context);
+        quoteFrame.setOrientation(LinearLayout.VERTICAL);
+        quoteFrame.setGravity(Gravity.CENTER);
+        quoteFrame.setPadding(32, 24, 32, 24);
 
-        // Quote text with decorative formatting
-        TextView quote = createStyledTextView("\"" + block.content + "\"",
-                18,
-                Typeface.ITALIC,
-                Gravity.CENTER,
-                BURGUNDY
-        );
-
-        quote.setLineSpacing(6, 1.3f);
-        quote.setShadowLayer(1, 1, 1, Color.parseColor("#40000000"));
-
-        quoteContainer.addView(quote);
-        container.addView(quoteContainer);
-    }
-
-    private void addEventListBlock(LinearLayout container, WedCard.Block block) {
-        // Create events container
-        LinearLayout eventsContainer = new LinearLayout(context);
-        eventsContainer.setOrientation(LinearLayout.VERTICAL);
-        eventsContainer.setGravity(Gravity.CENTER);
-        eventsContainer.setPadding(16, 8, 16, 8);
-
-        // Add "Events" header
-        TextView eventsHeader = createStyledTextView(
-                "✧ Events ✧",
-                20,
+        // Top quotation mark decoration
+        TextView topQuote = createStyledTextView(
+                " \"",
+                40,
                 Typeface.BOLD,
                 Gravity.CENTER,
                 GOLD_COLOR
         );
-        eventsHeader.setLetterSpacing(0.15f);
-        eventsContainer.addView(eventsHeader);
+        topQuote.setShadowLayer(3, 1, 1, SHADOW_COLOR);
+        quoteFrame.addView(topQuote);
 
-        addSpacerView(eventsContainer, 12);
+        TextView quote = createStyledTextView(
+                block.content,
+                20,
+                Typeface.ITALIC,
+                Gravity.CENTER,
+                CREAM_TEXT
+        );
 
-        // Add each event with elegant formatting
+        quote.setLineSpacing(8, 1.4f);
+        quote.setShadowLayer(3, 2, 2, SHADOW_COLOR);
+        quote.setPadding(16, 8, 16, 8);
+
+        quoteFrame.addView(quote);
+
+        // Bottom quotation mark
+        TextView bottomQuote = createStyledTextView(
+                " \"",
+                40,
+                Typeface.BOLD,
+                Gravity.CENTER,
+                GOLD_COLOR
+        );
+        bottomQuote.setShadowLayer(3, 1, 1, SHADOW_COLOR);
+        quoteFrame.addView(bottomQuote);
+
+        container.addView(quoteFrame);
+    }
+
+    private void addEventListBlock(LinearLayout container, WedCard.Block block) {
+        LinearLayout eventsContainer = new LinearLayout(context);
+        eventsContainer.setOrientation(LinearLayout.VERTICAL);
+        eventsContainer.setGravity(Gravity.CENTER);
+        eventsContainer.setPadding(24, 16, 24, 16);
+
+        // Events header with decoration
+        addDecorativeDivider(eventsContainer, "✧ Celebrations ✧");
+        addSpacerView(eventsContainer, 16);
+
+        // Add decorative diamond divider
+        addDecorativeDivider(eventsContainer, "❖");
+        addSpacerView(eventsContainer, 16);
+
         for (WedCard.Event event : block.events) {
-            LinearLayout eventRow = new LinearLayout(context);
-            eventRow.setOrientation(LinearLayout.VERTICAL);
-            eventRow.setGravity(Gravity.CENTER);
-            eventRow.setPadding(0, 8, 0, 8);
+            LinearLayout eventCard = new LinearLayout(context);
+            eventCard.setOrientation(LinearLayout.VERTICAL);
+            eventCard.setGravity(Gravity.CENTER);
+            eventCard.setPadding(20, 16, 20, 16);
 
             // Event title
             TextView eventTitle = createStyledTextView(
                     event.title,
-                    16,
+                    20,
                     Typeface.BOLD,
                     Gravity.CENTER,
-                    DARK_RED
+                    ELEGANT_GOLD
             );
+            eventTitle.setShadowLayer(3, 1, 1, SHADOW_COLOR);
+            eventTitle.setLetterSpacing(0.05f);
 
-            // Event time
+            // Event time with icon
             TextView eventTime = createStyledTextView(
-                    event.time,
-                    14,
+                    "🕐 " + event.time,
+                    16,
                     Typeface.NORMAL,
                     Gravity.CENTER,
-                    BURGUNDY
+                    CREAM_TEXT
             );
+            eventTime.setShadowLayer(2, 1, 1, Color.parseColor("#60000000"));
+            eventTime.setPadding(0, 4, 0, 0);
 
-            eventRow.addView(eventTitle);
-            eventRow.addView(eventTime);
-            eventsContainer.addView(eventRow);
+            eventCard.addView(eventTitle);
+            eventCard.addView(eventTime);
+            eventsContainer.addView(eventCard);
 
-            // Add decorative line between events
+            // Add diamond separator between events
             if (block.events.indexOf(event) < block.events.size() - 1) {
-                TextView divider = createStyledTextView(
-                        "♦",
-                        12,
-                        Typeface.NORMAL,
-                        Gravity.CENTER,
-                        GOLD_COLOR
-                );
-                divider.setPadding(0, 8, 0, 8);
-                eventsContainer.addView(divider);
+                addSpacerView(eventsContainer, 12);
+                addDecorativeDivider(eventsContainer, "◆");
+                addSpacerView(eventsContainer, 12);
             }
         }
 
         container.addView(eventsContainer);
+    }
+
+    private void addDecorativeDivider(LinearLayout container, String symbol) {
+        TextView divider = createStyledTextView(
+                symbol,
+                18,
+                Typeface.NORMAL,
+                Gravity.CENTER,
+                GOLD_COLOR
+        );
+        divider.setShadowLayer(2, 1, 1, SHADOW_COLOR);
+        divider.setPadding(0, 4, 0, 4);
+        container.addView(divider);
     }
 
     private TextView createStyledTextView(String text, int spSize, int style, int gravity, int color) {
@@ -234,7 +292,6 @@ public class FoldPagerAdapter extends RecyclerView.Adapter<FoldPagerAdapter.Fold
         tv.setGravity(gravity);
         tv.setTextColor(color);
 
-        // Enhanced layout parameters for better positioning
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT

@@ -14,19 +14,24 @@ android {
         applicationId = "com.subu.weddingcraft"
         minSdk = 26
         targetSdk = 36
-        versionCode = 28
-        versionName = "2.8"
+        versionCode = 42
+        versionName = "4.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+//            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
             signingConfig = signingConfigs.getByName("debug")
+        }
+        debug {
+            isMinifyEnabled = true
         }
     }
     compileOptions {
@@ -36,15 +41,17 @@ android {
 }
 
 dependencies {
-
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
     implementation(libs.constraintlayout)
     implementation(libs.swiperefreshlayout)
+    implementation(libs.espresso.core)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+    implementation(libs.constraintlayout)
+    implementation(libs.cardview)
 
     implementation (libs.room.runtime)
     annotationProcessor (libs.room.compiler)

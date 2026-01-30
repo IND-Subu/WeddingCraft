@@ -16,71 +16,185 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 public class WedCardGenerator {
-    public static void generateWedCard(Context context, JSONObject userData, String theme, String outputPath) throws IOException, JSONException {
+
+    /**
+     * Main method to generate event cards dynamically based on event type
+     * @param context Android context
+     * @param userData Event data in JSON format
+     * @param theme Theme name (royal, elegant, etc.)
+     * @param outputPath Output file path
+     * @param eventType Type of event (marriage, birthday, anniversary, event)
+     */
+    public static void generateWedCard(Context context, JSONObject userData, String theme, String outputPath, String eventType) throws IOException, JSONException {
+
+        // Get the appropriate paragraph builder for this event type
+        EventParagraphBuilder builder = ParagraphBuilderFactory.getBuilder(eventType);
+
         JSONObject wedCard = new JSONObject();
 
-        // Add basic metadata
-        wedCard.put("bride", userData.getString("bride"));
-        wedCard.put("groom", userData.getString("groom"));
-        wedCard.put("date", userData.getString("date"));
-        wedCard.put("time", userData.getString("time"));
-        wedCard.put("venue", userData.getString("venue"));
-        wedCard.put("host", userData.getString("host"));
-        wedCard.put("rsvp", userData.getString("rsvp"));
-        wedCard.put("quote", userData.getString("quote"));
-        wedCard.put("contact_type", userData.getString("contact_type"));
+        // Add all user data to the card
         wedCard.put("theme", theme);
+        wedCard.put("event_type", eventType);
 
-        // Add new optional fields
-        wedCard.put("bride_parents", userData.optString("bride_parents", ""));
-        wedCard.put("groom_parents", userData.optString("groom_parents", ""));
-        wedCard.put("bride_position", userData.optString("bride_position", ""));
-        wedCard.put("groom_position", userData.optString("groom_position", ""));
-        wedCard.put("mantra", userData.optString("mantra", ""));
+        // Copy all user data fields
+        JSONArray names = userData.names();
+        if (names != null) {
+            for (int i = 0; i < names.length(); i++) {
+                String key = names.getString(i);
+                wedCard.put(key, userData.get(key));
+            }
+        }
 
-        // Define fold layout
+        // Build dynamic fold structure based on event type
+        JSONArray folds = buildDynamicFolds(userData, builder, eventType);
+        wedCard.put("folds", folds);
+
+        // Write to zip file
+        writeCardToZip(context, wedCard, theme, outputPath);
+    }
+
+    /**
+     * Backward compatibility - defaults to "marriage" type
+     */
+    public static void generateWedCard(Context context, JSONObject userData, String theme, String outputPath) throws IOException, JSONException {
+        generateWedCard(context, userData, theme, outputPath, "marriage");
+    }
+
+    /**
+     * Builds dynamic fold structure based on event type
+     */
+    private static JSONArray buildDynamicFolds(JSONObject userData, EventParagraphBuilder builder, String eventType) throws JSONException {
         JSONArray folds = new JSONArray();
 
-        folds.put(makeFold("front", new JSONArray()
-                .put(makeTextBlock(userData.getString("bride") + " ❤️ " + userData.getString("groom")))
-                .put(makeQuoteBlock(userData.getString("quote")))));
+        // FRONT FOLD - Cover Page (Dynamic based on event)
+        JSONArray frontBlocks = new JSONArray();
+        frontBlocks.put(makeTextBlock(getCoverText(userData, eventType)));
 
-        folds.put(makeFold("left", new JSONArray()
-                .put(makeHeadingBlock("Wedding Events"))
-                .put(makeEventListBlock(userData.getJSONArray("events")))));
+        String quote = userData.optString("quote", "");
+        if (!quote.isEmpty()) {
+            frontBlocks.put(makeQuoteBlock(quote));
+        }
 
+        folds.put(makeFold("front", frontBlocks));
+
+        // LEFT FOLD - Events/Schedule
+        JSONArray leftBlocks = new JSONArray();
+        leftBlocks.put(makeHeadingBlock(getEventsHeading(eventType)));
+
+        JSONArray events = userData.optJSONArray("events");
+        if (events != null && events.length() > 0) {
+            leftBlocks.put(makeEventListBlock(events));
+        } else {
+            leftBlocks.put(makeTextBlock("Please join us for this special celebration."));
+        }
+
+        folds.put(makeFold("left", leftBlocks));
+
+        // RIGHT FOLD - Main Details (Dynamic paragraphs)
         JSONArray rightBlocks = new JSONArray();
-        rightBlocks.put(makeHeadingBlock("Details"));
-        rightBlocks.put(makeTextBlock("Hosted by: " + userData.getString("host")));
-        rightBlocks.put(makeTextBlock("Venue: " + userData.getString("venue")));
-        rightBlocks.put(makeTextBlock("Date & Time: " + userData.getString("date") + " at " + userData.getString("time")));
+        rightBlocks.put(makeHeadingBlock(getMainHeading(eventType)));
 
-        // Add new details if available
-        if (!userData.optString("bride_parents").isEmpty())
-            rightBlocks.put(makeTextBlock("Bride's Parents: " + userData.getString("bride_parents")));
-
-        if (!userData.optString("groom_parents").isEmpty())
-            rightBlocks.put(makeTextBlock("Groom's Parents: " + userData.getString("groom_parents")));
-
-        if (!userData.optString("bride_position").isEmpty())
-            rightBlocks.put(makeTextBlock("Bride is the " + userData.getString("bride_position")));
-
-        if (!userData.optString("groom_position").isEmpty())
-            rightBlocks.put(makeTextBlock("Groom is the " + userData.getString("groom_position")));
-
-        if (!userData.optString("mantra").isEmpty())
-            rightBlocks.put(makeTextBlock(userData.getString("mantra")));
+        // Build all three dynamic paragraphs
+        try {
+            rightBlocks.put(makeTextBlock(builder.buildInvitationParagraph(userData)));
+            rightBlocks.put(makeTextBlock(builder.buildDetailsParagraph(userData)));
+            rightBlocks.put(makeTextBlock(builder.buildVenueParagraph(userData)));
+        } catch (JSONException e) {
+            Log.e("WedCardGenerator", "Error building paragraphs", e);
+            rightBlocks.put(makeTextBlock("We cordially invite you to join us for this special occasion."));
+        }
 
         folds.put(makeFold("right", rightBlocks));
 
-        folds.put(makeFold("back", new JSONArray()
-                .put(makeHeadingBlock("RSVP"))
-                .put(makeTextBlock(userData.getString("rsvp")))
-                .put(makeTextBlock("Contact: " + userData.getString("contact_type")))));
+        // BACK FOLD - RSVP Information
+        JSONArray backBlocks = new JSONArray();
+        backBlocks.put(makeHeadingBlock("RSVP"));
 
-        wedCard.put("folds", folds);
+        try {
+            backBlocks.put(makeTextBlock(builder.buildRSVPParagraph(userData)));
+        } catch (JSONException e) {
+            Log.e("WedCardGenerator", "Error building RSVP", e);
+            String rsvp = userData.optString("rsvp", "");
+            if (!rsvp.isEmpty()) {
+                backBlocks.put(makeTextBlock("Please contact us at " + rsvp));
+            }
+        }
 
-        // Begin writing to zip
+        folds.put(makeFold("back", backBlocks));
+
+        return folds;
+    }
+
+    /**
+     * Get cover text based on event type
+     */
+    private static String getCoverText(JSONObject userData, String eventType) throws JSONException {
+        switch (eventType.toLowerCase()) {
+            case "marriage":
+            case "wedding":
+                return userData.getString("bride") + " ❤️ " + userData.getString("groom");
+
+            case "birthday":
+                return "Happy Birthday\n" + userData.getString("celebrant_name");
+
+            case "anniversary":
+                String years = userData.optString("years", "");
+                String text = userData.getString("couple_name");
+                if (!years.isEmpty()) {
+                    text += "\n" + years + " Years Together";
+                }
+                return text;
+
+            case "event":
+            case "social":
+                return userData.getString("event_name");
+
+            default:
+                return "Special Celebration";
+        }
+    }
+
+    /**
+     * Get events heading based on event type
+     */
+    private static String getEventsHeading(String eventType) {
+        switch (eventType.toLowerCase()) {
+            case "marriage":
+            case "wedding":
+                return "Wedding Events";
+            case "birthday":
+                return "Party Schedule";
+            case "anniversary":
+                return "Celebration Events";
+            default:
+                return "Event Schedule";
+        }
+    }
+
+    /**
+     * Get main heading based on event type
+     */
+    private static String getMainHeading(String eventType) {
+        switch (eventType.toLowerCase()) {
+            case "marriage":
+            case "wedding":
+                return "Wedding Invitation";
+            case "birthday":
+                return "Birthday Invitation";
+            case "anniversary":
+                return "Anniversary Invitation";
+            case "event":
+            case "social":
+                return "Event Invitation";
+            default:
+                return "Invitation";
+        }
+    }
+
+    /**
+     * Write the card data to a zip file
+     */
+    private static void writeCardToZip(Context context, JSONObject wedCard, String theme, String outputPath) throws IOException, JSONException {
         try (ZipOutputStream zos = new ZipOutputStream(new BufferedOutputStream(Files.newOutputStream(Paths.get(outputPath))))) {
             // Write card.json
             ZipEntry cardEntry = new ZipEntry("card.json");
@@ -97,11 +211,13 @@ public class WedCardGenerator {
                     copyStream(is, zos);
                     zos.closeEntry();
                 } catch (IOException e) {
-                    Log.e("wedCardGenerator", "Missing image for " + fold, e);
+                    Log.e("WedCardGenerator", "Missing image for " + fold, e);
                 }
             }
         }
     }
+
+    // Helper methods for creating JSON blocks
 
     private static void copyStream(InputStream is, ZipOutputStream zos) throws IOException {
         byte[] buffer = new byte[4096];

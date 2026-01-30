@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.ContentResolver;
 import android.content.Context;
+import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
 import android.provider.DocumentsContract;
@@ -15,6 +16,7 @@ import android.widget.PopupWindow;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.FileProvider;
 
 import com.subu.OpenScheme.ShareWedCardDialogFragment;
 import com.subu.weddingcraft.CardCatalog;
@@ -262,9 +264,19 @@ public class WedCardHelper {
             Toast.makeText(context, "File not found", Toast.LENGTH_SHORT).show();
             return;
         }
-
-        ShareWedCardDialogFragment dialog = ShareWedCardDialogFragment.newInstance(file);
-        dialog.show(((AppCompatActivity) context).getSupportFragmentManager(), "share_dialog");
+        try {
+            Uri uri = FileProvider.getUriForFile(
+                    context,context.getPackageName() + ".provider", file
+            );
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType("application/octet-stream");
+            intent.putExtra(Intent.EXTRA_STREAM, uri);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            context.startActivity(intent);
+        } catch (Exception e) {
+            Log.e(TAG, "Error sharing file", e);
+            Toast.makeText(context, "Unable to share file", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void onDelete(int pos) {

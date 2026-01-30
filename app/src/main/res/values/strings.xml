@@ -1,34 +1,101 @@
 <resources>
+
     <string name="app_name">WeddingCraft</string>
     <string name="tag_line_slok">"Blessed beginnings under the divine gaze of Lord Ganesha. You are invited to witness a sacred celebration."</string>
+
+    <!-- Navigation -->
     <string name="addnew">AddNew</string>
     <string name="todo">TODO</string>
-    <string name="invitation_title">Invitation Details 💍</string>
-    <string name="hint_bride_name">Bride Name</string>
-    <string name="hint_bride_parents">Bride Parents Names</string>
-    <string name="hint_groom_name">Groom Name</string>
-    <string name="hint_groom_parents">Groom Parents Names</string>
-    <string name="hint_date">Wedding Date (e.g. 28 Dec 2025)</string>
-    <string name="hint_time">Wedding Time (e.g. 6:00 PM)</string>
-    <string name="hint_venue">Venue Address</string>
-    <string name="hint_host">Invited by / Host Family</string>
-    <string name="hint_rsvp">Contact Info</string>
-    <string name="hint_quote">Wedding Quote or Blessing (optional)</string>
-    <string name="add_event">Add Another Event</string>
-    <string name="generate_card">Generate Wedding Card</string>
-    <string name="other_events">Other Wedding Events</string>
-    <string name="contact_info">Contact Info</string>
-    <string name="venue_address">Venue Address</string>
-    <string name="event_name">Event Name</string>
-    <string name="time">Time</string>
-    <string name="share_app">Share App</string>
+    <string name="add_new">Add New</string>
     <string name="my_cards">My Cards</string>
     <string name="events">Events</string>
     <string name="venues">Venues</string>
-    <string name="add_new">Add New</string>
     <string name="contacts">Contacts</string>
-    <string name="share_wedding_card">Share Invitation Card</string>
-    <string name="delivery_status">Delivery Status</string>
     <string name="notifications">Notifications</string>
-    <string name="empty_draft">Empty Draft</string>
+    <string name="share_app">Share App</string>
+    <string name="delivery_status">Delivery Status</string>
+
+    <!-- Common Form Fields -->
+    <string name="invitation_title">Invitation Details 💍</string>
+    <string name="hint_date">Event Date (e.g. 28 Dec 2025)</string>
+    <string name="hint_time">Event Time (e.g. 6:00 PM)</string>
+    <string name="venue_address">Venue Address</string>
+    <string name="hint_host">Hosted By / Host Family</string>
+    <string name="contact_info">Contact Info</string>
+    <string name="hint_quote">Quote, Blessing, or Message (optional)</string>
+
+    <!-- Wedding Specific -->
+    <string name="hint_bride_name">Bride\'s Full Name</string>
+    <string name="hint_bride_parents">Bride\'s Parents Names</string>
+    <string name="hint_groom_name">Groom\'s Full Name</string>
+    <string name="hint_groom_parents">Groom\'s Parents Names</string>
+
+    <!-- Birthday Specific -->
+    <string name="hint_celebrant_name">Birthday Person\'s Name</string>
+    <string name="hint_age">Age (e.g. 21, 30, 50) - Optional</string>
+    <string name="hint_parents">Parents/Family Members</string>
+    <string name="hint_theme">Party Theme (Optional)</string>
+
+    <!-- Anniversary Specific -->
+    <string name="hint_couple_name">Couple\'s Names (e.g. Mr. &amp; Mrs. Sharma)</string>
+    <string name="hint_years">Years of Marriage (25, 50, 60, etc.)</string>
+    <string name="hint_children">Children\'s Names (Hosts)</string>
+    <string name="hint_wedding_date">Original Wedding Date (Optional)</string>
+
+    <!-- Social Event Specific -->
+    <string name="hint_event_name">Event Name (e.g. Tech Conference 2026)</string>
+    <string name="hint_organizer">Organized By</string>
+    <string name="hint_description">Event Description</string>
+    <string name="hint_dress_code">Dress Code (Optional)</string>
+
+    <!-- Event Management -->
+    <string name="other_events">Event Schedule</string>
+    <string name="add_event">Add Another Event</string>
+    <string name="event_name">Event Name</string>
+    <string name="time">Time</string>
+
+    <!-- Actions -->
+    <string name="generate_card">Generate Invitation Card</string>
+    <string name="share_wedding_card">Share Invitation Card</string>
+    <string name="empty_draft">No drafts yet</string>
+
+    <!-- Event Type Titles -->
+    <string name="wedding_invitation_title">Wedding Invitation 💍</string>
+    <string name="birthday_invitation_title">Birthday Invitation 🎂</string>
+    <string name="anniversary_invitation_title">Anniversary Invitation 💝</string>
+    <string name="event_invitation_title">Event Invitation 🎉</string>
+    <string name="generate">Generate</string>
+    <string name="close">Close</string>
+    <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
+    <string name="background">Background</string>
+    <string name="edit_text">Edit Text</string>
+    <string name="font">Font</string>
+    <string name="color">Color</string>
+    <string name="size">Size</string>
+    <string name="bring_to_front">Bring to Front</string>
+    <string name="delete">Delete</string>
+    <string name="add_text">Add Text</string>
+    <string name="text">Text</string>
+    <string name="add_element">Add Element</string>
+    <string name="elements">Elements</string>
+    <string name="fold">Fold</string>
+    <string name="folds">Folds</string>
+    <string name="wedding_card_page">Wedding card page</string>
+    <string name="skip">Skip</string>
+    <string name="name">Name</string>
+    <string name="email">Email</string>
+    <string name="send_otp">Send OTP</string>
+    <string name="enter_otp">Enter OTP</string>
+    <string name="verify_otp">Verify OTP</string>
+    <string name="resend_otp">Resend OTP</string>
+    <string name="welcome_to_weddingcraft">Welcome to WeddingCraft</string>
+    <string name="image">Image</string>
+    <string name="mobile">Mobile</string>
+    <string name="align_left">Align Left</string>
+    <string name="text_justify">Text Justify</string>
+    <string name="text_right">Text Right</string>
+    <string name="text_center">Text Center</string>
+    <string name="embroid_circle">embroid_circle</string>
+    <string name="view_cards">View Cards</string>
 </resources>
