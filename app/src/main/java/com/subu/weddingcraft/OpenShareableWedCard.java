@@ -8,7 +8,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.subu.Helper.CardViewerActivity;
+import com.subu.weddingcraft.cardviews.Venues;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -26,6 +26,24 @@ public class OpenShareableWedCard extends AppCompatActivity {
         Uri data = intent.getData();
 
         Log.d(TAG, "Action: " + action + ", Data: " + data);
+        assert data != null;
+        Log.d(TAG, "Authority: " + data.getAuthority());
+        Log.d(TAG, "Encoded Authority: " + data.getEncodedAuthority());
+        Log.d(TAG, "Path: " + data.getPath());
+        Log.d(TAG, "Encoded Path: " + data.getEncodedPath());
+        Log.d(TAG, "Last Path Segment: " + data.getLastPathSegment());
+        Log.d(TAG, "Scheme: " + data.getScheme());
+        Log.d(TAG, "Host: " + data.getHost());
+        Log.d(TAG, "Port: " + data.getPort());
+        Log.d(TAG, "Query: " + data.getQuery());
+        Log.d(TAG, "Encoded Query: " + data.getEncodedQuery());
+        Log.d(TAG, "Fragment: " + data.getFragment());
+        Log.d(TAG, "Encoded Fragment: " + data.getEncodedFragment());
+        Log.d(TAG, "Encoded User Info: " + data.getEncodedUserInfo());
+        Log.d(TAG, "User Info: " + data.getUserInfo());
+
+
+
 
         // Handle VIEW action (opening .wedcard files)
         if (Intent.ACTION_VIEW.equals(action) && data != null) {

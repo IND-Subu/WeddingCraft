@@ -5,15 +5,16 @@
     android:id="@+id/card_viewer_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.subu.Helper.CardViewerActivity">
+    tools:context=".CardViewerActivity">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/card_viewer_toolBar"
         android:layout_width="match_parent"
         android:layout_height="?actionBarSize"
         app:title="@string/app_name"
-        android:titleTextColor="@android:color/white"
+        android:titleTextColor="@color/Background_lavender"
         app:layout_constraintTop_toTopOf="parent"
+        app:titleTextColor="#E91E63"
         app:navigationIcon="@drawable/ic_back"/>
 
     <androidx.viewpager2.widget.ViewPager2

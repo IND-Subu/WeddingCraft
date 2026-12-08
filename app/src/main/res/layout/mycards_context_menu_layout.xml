@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@drawable/edit_text_bg"
+    android:background="@drawable/rounded_border"
     android:layout_height="wrap_content">
 
     <ImageView
@@ -10,7 +10,7 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_margin="10dp"
-        app:tint="@color/teal_700"
+        app:tint="#ed5ca2"
         android:src="@drawable/ic_edit"/>
 
     <ImageView
@@ -18,7 +18,7 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_margin="10dp"
-        app:tint="@color/teal_700"
+        app:tint="#ed5ca2"
         android:src="@drawable/ic_share"/>
 
     <ImageView
@@ -26,7 +26,7 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_margin="10dp"
-        app:tint="@color/teal_700"
+        app:tint="#ed5ca2"
         android:src="@drawable/ic_delete"/>
 
 </LinearLayout>

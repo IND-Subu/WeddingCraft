@@ -17,6 +17,21 @@
         <item name="android:windowBackground">@color/white</item>
     </style>
 
+    <style name="Theme.WeddingCraft.Dialog" parent="Theme.Material3.Light.Dialog">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.WeddingCraft.DialogActivity"
+        parent="Theme.Material3.Light.NoActionBar">
+
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+
+    </style>
+
     <!-- Gold Theme -->
     <style name="Theme.WeddingCraft.Gold" parent="Theme.WeddingCraft.Base">
         <item name="colorPrimary">@color/Primary_gold</item>
@@ -30,6 +45,7 @@
         <item name="android:navigationBarColor">@color/Primary_gold</item>
         <item name="android:statusBarColor">@color/Primary_gold</item>
     </style>
+
 
     <!-- Ivory Theme -->
     <style name="Theme.WeddingCraft.Ivory" parent="Theme.WeddingCraft.Base">
@@ -49,7 +65,7 @@
     <style name="Theme.WeddingCraft.Lavender" parent="Theme.WeddingCraft.Base">
         <item name="colorPrimary">@color/Primary_lavender</item>
         <item name="colorPrimaryDark">@color/Primary_lavender</item>
-        <item name="colorAccent">@color/Secondary_lavender</item>
+        <item name="colorAccent">@color/Extra_background_lavender</item>
         <item name="colorSecondary">@color/Secondary_lavender</item>
 
         <item name="android:textColorPrimary">@color/Text_primary_lavender</item>

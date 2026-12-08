@@ -1,158 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/login_layout"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/Background_lavender"
-    android:layout_margin="30dp">
+    android:padding="32dp"
+    android:background="@color/Background_lavender">
 
-    <TextView
-        android:id="@+id/welcome_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/welcome_to_weddingcraft"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:layout_marginTop="100dp"
-        android:textColor="@color/Primary_gold"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@drawable/image_couples"
+        android:gravity="top|center">
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/name_layout"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:hint="@string/name"
-        app:layout_constraintTop_toBottomOf="@id/welcome_text"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="32dp">
+        <ImageButton
+            android:id="@+id/skipSignInBtn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="right"
+            android:background="@drawable/ic_cancel"
+            android:contentDescription="@string/skip_signin" />
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/name_input"
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/welcome_to_weddingcraft"
+            android:textSize="28sp"
+            android:textColor="#E91E63"
+            android:textStyle="bold"
+            android:alpha="0.5"
+            android:letterSpacing="0.05"
+            android:fontFamily="@font/great_vibes_regular"
+            android:layout_marginTop="100dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Status Text -->
+        <TextView
+            android:id="@+id/signInStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textColor="#E91E63"
+            android:layout_marginTop="200dp"
+            android:gravity="center"
+            android:background="@drawable/rounded_border"
+            android:padding="10dp"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Progress Bar -->
+        <ProgressBar
+            android:id="@+id/signInProgressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminateTint="#E91E63"
+            android:visibility="gone"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Sign In Button -->
+        <com.google.android.gms.common.SignInButton
+            android:id="@+id/signInButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/edit_text_bg"
-            android:inputType="textPersonName"/>
-    </com.google.android.material.textfield.TextInputLayout>
+            android:textAllCaps="false"
+            android:paddingStart="24dp"
+            android:layout_marginTop="300dp"
+            android:paddingEnd="24dp" />
+    </LinearLayout>
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/email_layout"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:hint="@string/email"
-        android:layout_marginTop="10dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/name_layout">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/email_input"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/edit_text_bg"
-            android:inputType="textEmailAddress" />
-    </com.google.android.material.textfield.TextInputLayout>
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/mobile_layout"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:hint="@string/mobile"
-        android:layout_marginTop="10dp"
-        app:layout_constraintTop_toBottomOf="@id/email_layout"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/mobile_input"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/edit_text_bg"
-            android:inputType="phone"/>
-    </com.google.android.material.textfield.TextInputLayout>
-
-    <Button
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:id="@+id/send_otp_button"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/mobile_layout"
-        android:text="@string/send_otp"
-        android:layout_marginTop="22dp"/>
-
-    <com.google.android.material.textfield.TextInputEditText
-        android:id="@+id/otp_input"
-        android:layout_width="200dp"
-        android:layout_height="60dp"
-        android:hint="@string/enter_otp"
-        android:inputType="phone"
-        android:visibility="gone"
-        android:padding="12dp"
-        android:layout_marginTop="18dp"
-        android:background="@drawable/edit_text_bg"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/send_otp_button"/>
-
-    <Button
-        android:id="@+id/verify_otp_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:visibility="gone"
-        android:layout_marginTop="18dp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@id/otp_input"
-        android:text="@string/verify_otp"/>
-
-    <TextView
-        android:id="@+id/resend_text"
-        android:layout_height="40dp"
-        android:layout_width="150dp"
-        android:text="@string/resend_otp"
-        android:layout_marginTop="26dp"
-        android:visibility="gone"
-        android:gravity="center"
-        android:textSize="18sp"
-        android:background="@drawable/edit_text_bg"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/verify_otp_button"
-        android:textColor="@color/purple_500" />
-
-    <TextView
-        android:id="@+id/skip_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:clickable="true"
-        android:focusable="true"
-        android:textAllCaps="true"
-        android:text="@string/skip"
-        android:textStyle="bold"
-        android:textColor="@color/black"
-        android:textSize="20sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <ImageView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clickable="false"
-        android:focusable="false"
-        android:alpha="0.09"
-        android:importantForAccessibility="no"
-        android:scaleType="fitCenter"
-        android:background="@drawable/marriage_catalog"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/verify_otp_button" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

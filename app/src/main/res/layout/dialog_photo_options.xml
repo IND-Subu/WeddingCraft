@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <Button
+        android:id="@+id/btnAddAsIs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add as is"
+        android:textAllCaps="false"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnRemoveBackground"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🎨 Remove Background (AI)"
+        android:textAllCaps="false"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnBlendMode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="✨ Apply Blend Mode"
+        android:textAllCaps="false" />
+
+</LinearLayout>

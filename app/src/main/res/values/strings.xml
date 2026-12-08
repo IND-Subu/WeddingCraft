@@ -1,12 +1,12 @@
 <resources>
 
-    <string name="app_name">WeddingCraft</string>
-    <string name="tag_line_slok">"Blessed beginnings under the divine gaze of Lord Ganesha. You are invited to witness a sacred celebration."</string>
+    <string name="app_name" translatable="false">WeddingCraft</string>
+    <string name="tag_line_slok" translatable="false">"Blessed beginnings under the divine gaze of Lord Ganesha. You are invited to witness a sacred celebration."</string>
 
     <!-- Navigation -->
-    <string name="addnew">AddNew</string>
-    <string name="todo">TODO</string>
-    <string name="add_new">Add New</string>
+    <string name="addnew" translatable="false">AddNew</string>
+    <string name="todo" translatable="false">TODO</string>
+    <string name="add_new" translatable="false">Add New</string>
     <string name="my_cards">My Cards</string>
     <string name="events">Events</string>
     <string name="venues">Venues</string>
@@ -57,7 +57,7 @@
     <!-- Actions -->
     <string name="generate_card">Generate Invitation Card</string>
     <string name="share_wedding_card">Share Invitation Card</string>
-    <string name="empty_draft">No drafts yet</string>
+    <string name="empty_draft" translatable="false">Empty Draft\nClick to CREATE One</string>
 
     <!-- Event Type Titles -->
     <string name="wedding_invitation_title">Wedding Invitation 💍</string>
@@ -89,7 +89,7 @@
     <string name="enter_otp">Enter OTP</string>
     <string name="verify_otp">Verify OTP</string>
     <string name="resend_otp">Resend OTP</string>
-    <string name="welcome_to_weddingcraft">Welcome to WeddingCraft</string>
+    <string name="welcome_to_weddingcraft">Welcome To WeddingCraft</string>
     <string name="image">Image</string>
     <string name="mobile">Mobile</string>
     <string name="align_left">Align Left</string>
@@ -98,4 +98,58 @@
     <string name="text_center">Text Center</string>
     <string name="embroid_circle">embroid_circle</string>
     <string name="view_cards">View Cards</string>
+    <string name="text_italic">Text Italic</string>
+    <string name="text_bold">Text Bold</string>
+    <string name="text_underlined">Text Underlined</string>
+    <string name="text_normal">Text Normal</string>
+    <string name="rotate_view">Rotate View</string>
+    <string name="dashboard_icon">Dashboard Icon</string>
+    <string name="drawer_header">Drawer Header</string>
+    <string name="welcome_user">Welcome, User</string>
+    <string name="eventDatePlaceholder">📅 ›</string>
+    <string name="invitations">Invitations</string>
+    <string name="_3_invitations_created">3 Invitations Created</string>
+    <string name="badge_count">0</string>
+    <string name="timeline">Timeline</string>
+    <string name="timeline_countdown">8 Days Left</string>
+    <string name="guest_list">Guest List</string>
+    <string name="guest_list_count">120 Guests Confirmed</string>
+    <string name="budget">Budget</string>
+    <string name="budget_placeholder">₹ 3,40,000 Spent</string>
+    <string name="vendors">Vendors</string>
+    <string name="vendors_count">4 Vendors Booked</string>
+    <string name="received">Received</string>
+    <string name="contacting">📧 Contacting</string>
+    <string name="drawer_header_background">Drawer Header Background</string>
+    <string name="settings">Settings</string>
+    <string name="logout">Log Out</string>
+    <string name="login_illustration">Login Illustration</string>
+    <string name="card_icon">Card Icon</string>
+    <string name="my_creation">My Creation</string>
+    <string name="filter" translatable="false">Filter</string>
+    <string name="Search">search</string>
+    <string name="description">Description</string>
+    <string name="select_date">Select Date</string>
+    <string name="title">Title</string>
+    <string name="add_milestone" translatable="false">Add Milestone</string>
+    <string name="search" translatable="false">Search</string>
+    <string name="sort" translatable="false">Sort</string>
+    <string name="long_press_to_set_event" translatable="false">Long press to set event</string>
+    <string name="delete_account" translatable="false">Delete Account</string>
+    <string name="import_cards" translatable="false">Import</string>
+    <string name="skip_signin">Skip SignIn</string>
+    <!-- Preference Titles -->
+    <string name="messages_header">Messages</string>
+    <string name="sync_header">Sync</string>
+
+    <!-- Messages Preferences -->
+    <string name="signature_title">Your signature</string>
+    <string name="reply_title">Default reply action</string>
+
+    <!-- Sync Preferences -->
+    <string name="sync_title">Sync email periodically</string>
+    <string name="attachment_title">Download incoming attachments</string>
+    <string name="attachment_summary_on">Automatically download attachments for incoming emails
+    </string>
+    <string name="attachment_summary_off">Only download attachments when manually requested</string>
 </resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <cache-path name="apk_cache" path="." />
-    <external-path name="external_files" path="."/>
+    <files-path name="wedcard_created" path="wedcard/created/" />
+    <files-path name="wedcard_received" path="wedcard/received/" />
+    <cache-path name="wedcard_share_cache" path="share/" />
 </paths>

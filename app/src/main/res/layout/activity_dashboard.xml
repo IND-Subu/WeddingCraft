@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dashboard_drawer_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Main Content -->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/dashboard_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?actionBarSize"
+            android:background="@color/Background_lavender"
+            android:paddingEnd="10dp"
+            android:paddingStart="10dp"
+            app:title="@string/app_name"
+            style="@style/MaterialAlertDialog.Material3.Title.Text"
+            app:titleTextColor="#E91E63"
+            app:navigationIcon="@drawable/ic_hamburger"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#FFF7F0"
+            android:fillViewport="true"
+            android:paddingBottom="72dp"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <!-- Decorative Header with Wedding Illustration -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/header_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="260dp"
+                    android:layout_margin="16dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="8dp"
+                    android:tintMode="multiply"
+                    android:background="@drawable/image_couple_header"
+                    android:backgroundTint="@color/Background_lavender"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:layout_editor_absoluteX="16dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/drawer_header"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/dashboard_header"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:elevation="@dimen/cardview_default_elevation"
+                        android:layout_gravity="bottom"
+                        android:layout_marginTop="100dp"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+
+                        <TextView
+                            android:id="@+id/dashboardWelcomeText"
+                            android:layout_width="280dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center"
+                            android:alpha="0.5"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.05"
+                            android:fontFamily="@font/great_vibes_regular"
+                            android:text="@string/long_press_to_set_event"
+                            android:textColor="#ed5ca2"
+                            android:textSize="32sp" />
+
+                        <LinearLayout
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layout_marginTop="8dp">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginBottom="5dp"
+                                android:contentDescription="@string/card_icon"
+                                android:src="@drawable/ic_calender"
+                                app:tint="#ed5ca2" />
+
+                            <TextView
+                                android:id="@+id/eventDate"
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:layout_marginBottom="5dp"
+                                android:alpha="0.5"
+                                android:textStyle="bold"
+                                android:letterSpacing="0.05"
+                                android:fontFamily="@font/great_vibes_regular"
+                                android:textSize="20sp"
+                                android:textColor="#ed5ca2"
+                                android:layout_marginStart="8dp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Grid Layout for Cards -->
+                <GridLayout
+                    android:id="@+id/dashboard_grid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:columnCount="2"
+                    android:rowCount="3"
+                    app:layout_constraintTop_toBottomOf="@id/header_card">
+
+                    <!-- Invitations Card -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/card_invitations"
+                        android:layout_width="0dp"
+                        android:layout_height="180dp"
+                        android:layout_rowWeight="1"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="4dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/card_gradient_pink"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:layout_width="80dp"
+                                android:layout_height="80dp"
+                                android:tintMode="multiply"
+                                android:contentDescription="@string/app_name"
+                                android:src="@drawable/icon_received"
+                                app:tint="@color/Background_lavender" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/cormorant_garamond_variable"
+                                android:text="@string/invitations"
+                                android:textColor="@color/Text_primary_gold"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/invitation_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="@string/_3_invitations_created"
+                                android:textColor="@color/Text_primary_gold"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/invitation_count_badge"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:layout_gravity="end|top"
+                                android:layout_marginTop="-140dp"
+                                android:layout_marginEnd="8dp"
+                                android:background="@drawable/badge_background"
+                                android:gravity="center"
+                                android:text="@string/badge_count"
+                                android:textColor="@android:color/white"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Timeline Card -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/card_timeline"
+                        android:layout_width="0dp"
+                        android:layout_height="180dp"
+                        android:layout_rowWeight="1"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="4dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/card_gradient_pink"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:layout_width="80dp"
+                                android:layout_height="80dp"
+                                android:tintMode="multiply"
+                                android:contentDescription="@string/app_name"
+                                android:src="@drawable/icon_timeline"
+                                app:tint="@color/Background_lavender" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/cormorant_garamond_variable"
+                                android:text="@string/timeline"
+                                android:textColor="@color/Text_primary_gold"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/dashboardTimeLineCounter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:textColor="@color/Text_primary_gold"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Guest List Card -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/card_guest_list"
+                        android:layout_width="0dp"
+                        android:layout_height="180dp"
+                        android:layout_rowWeight="1"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="4dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/card_gradient_pink"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:layout_width="80dp"
+                                android:layout_height="80dp"
+                                android:tintMode="multiply"
+                                android:contentDescription="@string/app_name"
+                                android:src="@drawable/icon_guest_list"
+                                app:tint="@color/Background_lavender" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/cormorant_garamond_variable"
+                                android:text="@string/guest_list"
+                                android:textColor="@color/Text_primary_gold"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/dashboardGuestCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="@string/guest_list_count"
+                                android:textColor="@color/Text_primary_gold"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Budget Card -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/card_budget"
+                        android:layout_width="0dp"
+                        android:layout_height="180dp"
+                        android:layout_rowWeight="1"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="4dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/card_gradient_pink"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:layout_width="80dp"
+                                android:layout_height="80dp"
+                                android:tintMode="multiply"
+                                android:contentDescription="@string/app_name"
+                                android:src="@drawable/icon_budget"
+                                app:tint="@color/Background_lavender" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/cormorant_garamond_variable"
+                                android:text="@string/budget"
+                                android:textColor="@color/Text_primary_gold"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/dashboardBudgetAmount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:textColor="@color/Text_primary_gold"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Vendors Card -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/card_vendors"
+                        android:layout_width="0dp"
+                        android:layout_height="180dp"
+                        android:layout_rowWeight="1"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="4dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/card_gradient_pink"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:layout_width="80dp"
+                                android:layout_height="80dp"
+                                android:tintMode="multiply"
+                                android:contentDescription="@string/app_name"
+                                android:src="@drawable/icon_vendors"
+                                app:tint="@color/Background_lavender" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/cormorant_garamond_variable"
+                                android:text="@string/vendors"
+                                android:textColor="@color/Text_primary_gold"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/dashboardVendorCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:textColor="@color/Text_primary_gold"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Received Invitations Card -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/dashboard_my_cards"
+                        android:layout_width="0dp"
+                        android:layout_height="180dp"
+                        android:layout_rowWeight="1"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="4dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/card_gradient_pink"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:layout_width="80dp"
+                                android:layout_height="80dp"
+                                android:tintMode="multiply"
+                                android:contentDescription="@string/app_name"
+                                android:src="@drawable/icon_invitation_small"
+                                app:tint="@color/Background_lavender" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/cormorant_garamond_variable"
+                                android:text="@string/my_creation"
+                                android:textColor="@color/Text_primary_gold"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <!-- Badge -->
+                            <TextView
+                                android:id="@+id/mycard_count_badge"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_gravity="end|top"
+                                android:layout_marginTop="-120dp"
+                                android:layout_marginEnd="8dp"
+                                android:background="@drawable/badge_background"
+                                android:gravity="center"
+                                android:elevation="@dimen/cardview_default_elevation"
+                                android:text="@string/badge_count"
+                                android:textColor="@android:color/white"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </GridLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_create"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginBottom="80dp"
+            android:layout_marginEnd="20dp"
+            android:contentDescription="@string/add_new"
+            android:src="@drawable/ic_add"
+            app:backgroundTint="@color/Primary_gold"
+            app:tint="@android:color/white" />
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNavigation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@android:color/white"
+            app:itemIconTint="#E91E63"
+            app:itemTextColor="@color/Background_lavender"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/menu_bottom_nav"/>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/dashboard_navigation_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="@drawable/background_floral_pink"
+        app:headerLayout="@layout/drawer_header">
+
+        <include layout="@layout/drawer_content"/>
+
+    </com.google.android.material.navigation.NavigationView>
+
+
+</androidx.drawerlayout.widget.DrawerLayout>
