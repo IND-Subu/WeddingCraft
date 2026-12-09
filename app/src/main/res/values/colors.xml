@@ -22,4 +22,5 @@
     <color name="Secondary_lavender">#B76E79</color> <!-- Buttons & Tint-->
     <color name="Background_lavender">#FDF6F9</color> <!-- Background -->
     <color name="Text_primary_lavender">#FDF6F9</color> <!-- Text Primary -->
+    <color name="Extra_background_lavender">#E91E63</color> <!-- Text Primary -->
 </resources>

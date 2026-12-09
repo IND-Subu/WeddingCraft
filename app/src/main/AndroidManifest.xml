@@ -3,16 +3,21 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission
-        android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="29" />
-    <uses-permission
-        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="29"
-        tools:ignore="ScopedStorage" />
+
+    <queries>
+        <!-- For sharing via apps -->
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+
+            <data android:mimeType="application/pdf" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.OPEN_DOCUMENT" />
+
+            <data android:mimeType="application/pdf" />
+        </intent>
+    </queries>
 
     <application
         android:name=".MyApp"
@@ -23,34 +28,8 @@
         android:label="@string/app_name"
         android:roundIcon="@drawable/app_icon"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+        android:theme="@style/Theme.WeddingCraft.Gold"
         tools:targetApi="31">
-        <activity
-            android:name="com.subu.OpenScheme.MyCards"
-            android:exported="false"
-            android:theme="@style/Theme.WeddingCraft.Lavender" />
-        <activity
-            android:name="com.subu.Login.Login"
-            android:exported="false"
-            android:theme="@style/Theme.Material3.Light.NoActionBar" />
-        <activity
-            android:name="com.subu.OpenScheme.GenerateWedCard"
-            android:exported="false" />
-        <activity
-            android:name="com.subu.OpenScheme.ChooseTheme"
-            android:exported="false" />
-        <activity
-            android:name="com.subu.OpenScheme.MainActivity"
-            android:exported="false"
-            android:theme="@style/Theme.WeddingCraft.Lavender" />
-        <activity
-            android:name="com.subu.Helper.CardViewerActivity"
-            android:exported="false"
-            android:theme="@style/Theme.WeddingCraft.Gold" />
-        <activity
-            android:name=".Venues"
-            android:exported="false"
-            android:theme="@style/Theme.WeddingCraft.Gold" />
 
         <activity
             android:name=".MainActivity"
@@ -62,40 +41,100 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".OpenShareableWedCard" android:exported="true">
-            <intent-filter>
+        <activity
+            android:name=".ImportActivity"
+            android:exported="true"
+            android:theme="@style/Theme.WeddingCraft.DialogActivity">
+            <!-- Open a WeddingCraft invitation from another app. -->
+            <intent-filter android:icon="@drawable/ic_add" android:priority="999999">
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:host="*" />
+
                 <data android:scheme="content" />
-                <data android:mimeType="*/*" />
-                <data android:pathPattern=".*\\.wedcard" />
+                <data android:host="*" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="application/vnd.weddingcraft.wedcard" />
             </intent-filter>
 
-            <!-- For WhatsApp content:// URIs (no file name) -->
+            <!-- Receive a WeddingCraft invitation through Android Sharesheet. -->
             <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="content" />
-                <data android:host="*" />
-                <data android:mimeType="application/*" />
+                <data android:mimeType="application/vnd.weddingcraft.wedcard" />
+                <data android:mimeType="application/pdf" />
             </intent-filter>
         </activity>
 
         <activity
-            android:name="com.subu.Notification.NotificationActivity"
+            android:name=".SettingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".cardviews.AddEditTimelineActivity"
+            android:exported="false" />
+        <activity
+            android:name=".cardviews.AddEditVendorActivity"
+            android:exported="false" />
+        <activity
+            android:name=".cardviews.AddEditBudgetActivity"
+            android:exported="false" />
+        <activity
+            android:name=".cardviews.AddEditGuestActivity"
+            android:exported="false" />
+        <activity
+            android:name=".cardviews.TimelineActivity"
+            android:exported="false" />
+        <activity
+            android:name=".cardviews.GuestListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".cardviews.BudgetActivity"
+            android:exported="false" />
+        <activity
+            android:name=".cardviews.VendorsActivity"
+            android:exported="false" /> <!-- MainActivity -->
+
+        <activity
+            android:name=".Dashboard"
+            android:exported="true" />
+
+        <activity
+            android:name=".cardviews.MyCards"
+            android:exported="true" />
+        <activity
+            android:name=".Login.Login"
             android:exported="true"
+            android:theme="@style/Theme.Material3.Light.NoActionBar" />
+        <activity
+            android:name=".WedCardEditorActivity"
+            android:exported="true" /> <!-- Exported set tru only for testing purpose -->
+        <activity
+            android:name=".CardEditorActivity"
+            android:exported="true" /> <!-- Exported set tru only for testing purpose -->
+        <activity
+            android:name=".CardViewerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.WeddingCraft.Gold" />
+        <activity
+            android:name=".cardviews.Venues"
+            android:exported="false"
             android:theme="@style/Theme.WeddingCraft.Gold" />
 
-        <service
-            android:name="com.subu.Helper.FirebaseMsgService"
+        <!-- Reminder Broadcast Receiver -->
+        <receiver
+            android:name="com.subu.weddingcraft.Managers.ReminderManager$ReminderReceiver"
+            android:enabled="true"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+                <!-- Receive alarm triggers -->
+                <action android:name="android.intent.action.NOTIFY" />
+
+                <!-- Restart alarms after boot -->
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
             </intent-filter>
-        </service>
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -106,15 +145,5 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
-
     </application>
-
-    <queries>
-        <!-- For sharing via apps -->
-        <intent>
-            <action android:name="android.intent.action.SEND" />
-            <data android:mimeType="application/zip" />
-        </intent>
-    </queries>
-
 </manifest>

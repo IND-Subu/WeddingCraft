@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_search"
+        android:title="Search"
+        android:icon="@drawable/ic_search"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_filter_category"
+        android:title="Filter by Category"
+        android:icon="@drawable/ic_filter"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/filter_all"
+                android:title="All Categories" />
+            <item
+                android:id="@+id/filter_photographer"
+                android:title="Photographer" />
+            <item
+                android:id="@+id/filter_caterer"
+                android:title="Caterer" />
+            <item
+                android:id="@+id/filter_decorator"
+                android:title="Decorator" />
+            <item
+                android:id="@+id/filter_venue"
+                android:title="Venue" />
+            <item
+                android:id="@+id/filter_music"
+                android:title="Music/DJ" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_filter_rating"
+        android:title="Filter by Rating"
+        android:icon="@drawable/ic_star_filled"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/filter_5_star"
+                android:title="5 Stars" />
+            <item
+                android:id="@+id/filter_4_star"
+                android:title="4+ Stars" />
+            <item
+                android:id="@+id/filter_3_star"
+                android:title="3+ Stars" />
+            <item
+                android:id="@+id/filter_unrated"
+                android:title="Unrated" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_sort"
+        android:title="Sort"
+        android:icon="@drawable/ic_sort"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/sort_by_name"
+                android:title="Sort by Name" />
+            <item
+                android:id="@+id/sort_by_category"
+                android:title="Sort by Category" />
+            <item
+                android:id="@+id/sort_by_rating"
+                android:title="Sort by Rating" />
+            <item
+                android:id="@+id/sort_by_price"
+                android:title="Sort by Price" />
+            <item
+                android:id="@+id/sort_by_status"
+                android:title="Sort by Status" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_view_booked"
+        android:title="View Booked Vendors"
+        android:icon="@drawable/ic_check"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_export"
+        android:title="Export Vendors"
+        android:icon="@drawable/ic_export"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/export_csv"
+                android:title="Export as CSV" />
+            <item
+                android:id="@+id/export_vcf"
+                android:title="Export as vCard" />
+            <item
+                android:id="@+id/export_pdf"
+                android:title="Export as PDF" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_share_vendor"
+        android:title="Share Vendor List"
+        android:icon="@drawable/ic_share"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_vendor_comparison"
+        android:title="Compare Vendors"
+        android:icon="@drawable/ic_compare"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_payment_schedule"
+        android:title="Payment Schedule"
+        app:showAsAction="never" />
+
+</menu>

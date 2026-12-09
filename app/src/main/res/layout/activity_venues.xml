@@ -1,77 +1,77 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?><!-- Main Content -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/venus_drawer_layout"
+    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#FFF7F0">
 
-    <!-- Main Content -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/main"
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/venuesToolBar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#FFF7F0">
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/Background_lavender"
+        android:elevation="@dimen/cardview_default_elevation"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@drawable/ic_back"
+        app:title="Invitations"
+        app:menu="@menu/toolbar_menu"
+        app:titleTextColor="#ed5ca2" />
 
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolBar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/Primary_gold"
-            app:navigationIcon="@drawable/ic_hamburger"
-            app:title="Invitations"
-            app:titleTextColor="@color/Text_primary_lavender"
-            app:layout_constraintTop_toTopOf="parent" />
+    <!-- Progress Bar -->
+    <ProgressBar
+        android:id="@+id/venuesProgressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
+    <LinearLayout
+        android:id="@+id/emptyVenuesContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Optional soft icon -->
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_marginBottom="16dp"
+            android:alpha="0.85"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_drafts"
+            app:tint="#E91E63" />
+
+        <!-- Primary text -->
         <TextView
-            android:id="@+id/emptyInvitation"
+            android:id="@+id/emptyVenuesTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="No invitations found"
-            android:textColor="@color/Text_primary_gold"
-            android:textSize="22sp"
-            android:visibility="gone"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:fontFamily="@font/cormorant_garamond_variable"
+            android:gravity="center"
+            android:text="No Invitations received"
+            android:textColor="#E91E63"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/invitation_recyclerView"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:padding="8dp"
-            android:clipToPadding="false"
-            app:layout_constraintTop_toBottomOf="@id/toolBar"
-            app:layout_constraintBottom_toBottomOf="parent" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 
-    <!-- Drawer with Logout Button inside -->
-    <com.google.android.material.navigation.NavigationView
-        android:id="@+id/venus_navigation_view"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_gravity="start"
-        android:background="@color/Background_gold"
-        app:menu="@menu/drawer_menu"
-        app:headerLayout="@layout/drawer_header">
-
-        <!-- Include logout button at bottom -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:gravity="bottom|center_horizontal"
-            android:padding="16dp">
-
-            <Button
-                android:id="@+id/logout_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Logout"
-                android:textStyle="bold"
-                android:backgroundTint="@color/Primary_gold"
-                android:textColor="@color/Text_primary_lavender" />
-        </LinearLayout>
-    </com.google.android.material.navigation.NavigationView>
-
-</androidx.drawerlayout.widget.DrawerLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/venues_recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/venuesToolBar" />
+</androidx.constraintlayout.widget.ConstraintLayout>

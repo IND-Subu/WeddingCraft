@@ -1,46 +1,59 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="200dp"
+    android:layout_height="250dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/Background_lavender">
 
     <ImageView
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:alpha="0.08"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:src="@drawable/app_icon" />
+        android:layout_height="match_parent"
+        android:src="@drawable/image_couples"
+        android:paddingTop="50dp"
+        android:alpha="0.8"
+        android:scaleType="centerCrop"/>
+
 
     <LinearLayout
+        android:id="@+id/linearLayout2"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:gravity="center"
-        android:orientation="vertical"
-        android:foregroundGravity="center">
+        app:layout_constraintCircleRadius="80dp"
+        android:background="@drawable/white_gradient_overlay"
+        android:elevation="@dimen/cardview_default_elevation"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:orientation="vertical">
+
 
         <TextView
             android:id="@+id/userName"
-            android:textColor="@color/Text_primary_ivory"
-            android:textSize="22sp"
-            android:layout_marginTop="20dp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/great_vibes_regular"
+            android:textColor="#E91E63"
+            android:text="@string/welcome_user"
+            android:alpha="0.9"
+            android:letterSpacing="0.1"
+            android:textStyle="bold"
+            android:textSize="32sp" />
 
-        <TextView
-            android:id="@+id/mobNumber"
-            android:textColor="@color/Text_primary_ivory"
-            android:layout_width="wrap_content"
-            android:layout_marginTop="10dp"
-            android:textSize="18sp"
-            android:layout_height="wrap_content"/>
+<!--        <TextView-->
+<!--            android:id="@+id/mobNumber"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:letterSpacing="0.05"-->
+<!--            android:fontFamily="@font/noto_serif_variable"-->
+<!--            android:textColor="#7A2E3A"-->
+<!--            android:textSize="18sp" />-->
 
         <TextView
             android:id="@+id/emailId"
             android:layout_width="wrap_content"
-            android:layout_marginTop="10dp"
-            android:textSize="18sp"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/noto_serif_variable"
+            android:textColor="#E91E63"
+            android:textSize="18sp" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

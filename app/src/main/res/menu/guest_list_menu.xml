@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_search"
+        android:title="@string/search"
+        android:icon="@drawable/ic_search"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_filter"
+        android:title="@string/filter"
+        android:icon="@drawable/ic_filter"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_sort"
+        android:title="@string/sort"
+        android:icon="@drawable/ic_sort"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/sort_by_name"
+                android:title="Sort by Name" />
+            <item
+                android:id="@+id/sort_by_category"
+                android:title="Sort by Category" />
+            <item
+                android:id="@+id/sort_by_rsvp"
+                android:title="Sort by RSVP Status" />
+            <item
+                android:id="@+id/sort_by_date_added"
+                android:title="Sort by Date Added" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_import_contacts"
+        android:title="Import from Contacts"
+        android:icon="@drawable/ic_import"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_export"
+        android:title="Export Guest List"
+        android:icon="@drawable/ic_export"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/export_csv"
+                android:title="Export as CSV" />
+            <item
+                android:id="@+id/export_excel"
+                android:title="Export as Excel" />
+            <item
+                android:id="@+id/export_pdf"
+                android:title="Export as PDF" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_share"
+        android:title="Share Guest List"
+        android:icon="@drawable/ic_share"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_statistics"
+        android:title="View Statistics"
+        android:icon="@drawable/ic_stats"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_delete_all"
+        android:title="Clear All Guests"
+        android:icon="@drawable/ic_delete"
+        app:showAsAction="never" />
+
+</menu>

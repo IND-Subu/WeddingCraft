@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_search"
+        android:title="Search"
+        android:icon="@drawable/ic_search"
+        app:showAsAction="ifRoom"
+        app:actionViewClass="androidx.appcompat.widget.SearchView" />
+
+    <item
+        android:id="@+id/action_filter_status"
+        android:title="Filter by Status"
+        android:icon="@drawable/ic_filter"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/filter_all"
+                android:title="All Items" />
+            <item
+                android:id="@+id/filter_pending"
+                android:title="Pending" />
+            <item
+                android:id="@+id/filter_partial"
+                android:title="Partially Paid" />
+            <item
+                android:id="@+id/filter_paid"
+                android:title="Fully Paid" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_by_category"
+        android:title="View by Category"
+        android:icon="@drawable/ic_category"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_sort"
+        android:title="Sort"
+        android:icon="@drawable/ic_sort"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/sort_by_name"
+                android:title="Sort by Name" />
+            <item
+                android:id="@+id/sort_by_category"
+                android:title="Sort by Category" />
+            <item
+                android:id="@+id/sort_by_amount"
+                android:title="Sort by Amount" />
+            <item
+                android:id="@+id/sort_by_status"
+                android:title="Sort by Status" />
+            <item
+                android:id="@+id/sort_by_due_date"
+                android:title="Sort by Due Date" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_chart"
+        android:title="Budget Chart"
+        android:icon="@drawable/ic_chart"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_export"
+        android:title="Export Budget"
+        android:icon="@drawable/ic_export"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/export_csv"
+                android:title="Export as CSV" />
+            <item
+                android:id="@+id/export_excel"
+                android:title="Export as Excel" />
+            <item
+                android:id="@+id/export_pdf"
+                android:title="Export as PDF" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_set_budget"
+        android:title="Set Total Budget"
+        android:icon="@drawable/ic_money"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_payment_reminder"
+        android:title="Set Payment Reminders"
+        android:icon="@drawable/ic_notifications"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_clear_paid"
+        android:title="Archive Paid Items"
+        app:showAsAction="never" />
+
+</menu>

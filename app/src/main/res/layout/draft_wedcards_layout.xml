@@ -6,72 +6,74 @@
     android:layout_gravity="center"
     android:layout_margin="8dp"
     app:cardCornerRadius="12dp"
-    app:cardElevation="4dp">
+    app:cardElevation="@dimen/cardview_default_elevation">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="150dp"
         android:gravity="center"
+        android:elevation="@dimen/cardview_default_elevation"
+        android:background="@drawable/background_floral_pink_drawer_header"
         android:orientation="vertical">
 
         <ImageView
             android:id="@+id/draft_cardImage"
-            android:layout_width="wrap_content"
-            android:layout_height="200dp"
-            android:src="@drawable/envolope_1"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.0" />
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="15dp"
+            android:contentDescription="@string/card_icon"
+            android:src="@drawable/icon_invitation_small"
+            android:scaleType="fitCenter"
+            android:tintMode="multiply" />
 
 
         <LinearLayout
             android:id="@+id/linearLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="50dp"
+            android:layout_marginTop="30dp"
             android:orientation="vertical"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.709"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/draft_cardImage">
+            app:layout_constraintStart_toEndOf="@id/draft_cardImage"
+            app:layout_constraintTop_toTopOf="parent">
 
             <TextView
                 android:id="@+id/draft_cardTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="cursive"
-                android:letterSpacing="0.1"
-                android:text="Name of Bride Groom"
-                android:textColor="@color/Text_primary_lavender"
-                android:textSize="22sp"
+                android:fontFamily="@font/great_vibes_regular"
+                android:letterSpacing="0.06"
+                android:textColor="@color/Secondary_lavender"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="2dp"
-                android:layout_marginTop="5dp"
-                android:background="@color/Background_lavender" />
+                android:backgroundTintMode="multiply"
+                android:background="@color/Secondary_lavender" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
-            app:layout_constraintEnd_toEndOf="@+id/linearLayout"
-            app:layout_constraintStart_toStartOf="@+id/linearLayout"
-            app:layout_constraintTop_toBottomOf="@+id/linearLayout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/draft_cardImage"
+            app:layout_constraintTop_toBottomOf="@id/linearLayout"
+            android:paddingBottom="10dp"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/draft_cardDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="20 Aug 2015"
-                android:textColor="@color/Text_primary_lavender"
-                android:textSize="12sp" />
+                android:textColor="@color/Secondary_lavender"
+                android:textStyle="bold"
+                android:textSize="16sp" />
 
             <View
                 android:layout_width="match_parent"

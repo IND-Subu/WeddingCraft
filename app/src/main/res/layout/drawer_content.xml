@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginTop="255dp"
+    android:padding="12dp">
+
+    <!-- MENU ITEM -->
+    <include
+        android:id="@+id/add_new_card"
+        layout="@layout/drawer_item_new" />
+
+    <include
+        android:id="@+id/my_cards"
+        layout="@layout/drawer_item_mycards"/>
+
+    <include
+        android:id="@+id/shareApp"
+        layout="@layout/drawer_item_share"/>
+
+    <include
+        android:id="@+id/settings"
+        layout="@layout/drawer_item_settings"/>
+
+    <include
+        android:id="@+id/logout_button"
+        layout="@layout/drawer_item_logout"
+        android:layout_width="wrap_content"
+        android:layout_height="56dp"
+        android:layout_marginTop="20dp"
+        android:layout_gravity="center" />
+
+</LinearLayout>

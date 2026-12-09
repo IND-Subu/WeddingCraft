@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Background color (optional, use transparent if you only want the border) -->
+    <solid android:color="@color/Background_lavender" />
+
+    <!-- Border definition -->
+    <stroke
+        android:width="2dp"
+        android:color="#B7ED5CA2" /> <!-- red border -->
+
+    <!-- Corner radius (optional) -->
+    <corners android:radius="20dp" />
+</shape>
